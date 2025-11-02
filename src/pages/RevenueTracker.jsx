@@ -1693,7 +1693,7 @@ export default function RevenueTracker() {
   const [editingId, setEditingId] = useState(null);
 
   const colors = ["#16a34a", "#86efac", "#4ade80", "#15803d"];
-  const backendURL = "http://localhost:8080/api/revenue";
+  const backendURL = "https://bloomtech-wk1l.onrender.com/api/revenue";
 
   // 🔹 Auto-calculate profit correctly
   useEffect(() => {
