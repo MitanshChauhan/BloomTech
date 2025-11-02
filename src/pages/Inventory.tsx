@@ -1309,7 +1309,7 @@ const Inventory: React.FC = () => {
     if (!user) return;
     setLoading(true);
     try {
-      const res = await axios.get(`http://localhost:8080/api/products/${user.id}`);
+      const res = await axios.get(`https://bloomtech-wk1l.onrender.com/api/products/${user.id}`);
       const updated = res.data.map((p: Product) => ({
         ...p,
         freshness: getFreshness(p.harvest_date, p.category),
@@ -1327,7 +1327,7 @@ const Inventory: React.FC = () => {
     e.preventDefault();
     if (!user) return alert("Please log in first!");
     try {
-      await axios.post("http://localhost:8080/api/products", {
+      await axios.post("https://bloomtech-wk1l.onrender.com/api/products", {
         ...newProduct,
         user_id: user.id,
       });
@@ -1355,7 +1355,7 @@ const Inventory: React.FC = () => {
   // 💾 Save updated product
   const handleSave = async (id: string) => {
     try {
-      await axios.put(`http://localhost:8080/api/products/${id}`, editProduct);
+      await axios.put(`https://bloomtech-wk1l.onrender.com/api/products/${id}`, editProduct);
       setEditingId(null);
       setEditProduct(null);
       fetchProducts();
@@ -1375,7 +1375,7 @@ const Inventory: React.FC = () => {
   const handleDelete = async (id: string) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
-      await axios.delete(`http://localhost:8080/api/products/${id}`);
+      await axios.delete(`https://bloomtech-wk1l.onrender.com/api/products/${id}`);
       setProducts((prev) => prev.filter((p) => p._id !== id));
     } catch (err) {
       console.error("Error deleting product:", err);
